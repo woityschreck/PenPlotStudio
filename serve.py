@@ -89,8 +89,23 @@ class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 5180
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    port = int(args[0]) if args else 5180
     root = os.path.dirname(os.path.abspath(__file__))
     handler = functools.partial(NoCacheHandler, directory=root)
-    print(f"PenPlot Studio: http://127.0.0.1:{port}/")
-    http.server.ThreadingHTTPServer(("127.0.0.1", port), handler).serve_forever()
+    url = f"http://127.0.0.1:{port}/"
+    # No address reuse: on Windows it would let a second copy start silently on a port that is already in use.
+    http.server.ThreadingHTTPServer.allow_reuse_address = False
+    try:
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)   # bind first, so the browser never sees an error page
+    except OSError:
+        print(f"Port {port} is already in use - PenPlot Studio is probably running already: {url}")
+        if "--open" in sys.argv:
+            import webbrowser
+            webbrowser.open(url)
+        sys.exit(2)
+    print(f"\n  PenPlot Studio is running at {url}\n  Keep this window open while you work. Close it to stop PenPlot Studio.\n", flush=True)
+    if "--open" in sys.argv:
+        import webbrowser
+        webbrowser.open(url)
+    server.serve_forever()

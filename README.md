@@ -40,15 +40,50 @@ account, no upload, no build step. Bubbles, spirograph and noise flow are genera
 - **Comfort**: undo/redo, a slider resets with a double-click, the mouse wheel steps the number fields, default
   import/export folders (Chrome/Edge), and the session survives a page reload.
 
-## Quick start
+## Quick start (Windows)
 
-Requirements: Python 3 and Chrome or Edge (Firefox works too, without default folders).
+You need **Python 3** (free; it runs the small local server) and a browser – **Chrome or Edge** work best.
 
-```bash
-python serve.py 5180
-```
+**1. Install Python** – skip this if you already have it.
 
-Then open <http://127.0.0.1:5180>. On Windows, double-click `start.bat` instead.
+- Download it from [python.org/downloads](https://www.python.org/downloads/) and run the installer.
+  On the first screen, tick **“Add python.exe to PATH”**, then click *Install Now*.
+- Or open *Terminal* (right-click the Start button → *Terminal*) and run:
+
+  ```powershell
+  winget install Python.Python.3.12
+  ```
+
+**2. Download PenPlot Studio**
+
+On this page, click the green **Code** button → **Download ZIP**. Right-click the downloaded file → **Extract All…**
+and choose where it should go, for example `Documents`. You get a folder named `PenPlotStudio-main`.
+
+**3. Start it**
+
+Open that folder and double-click **`start.bat`**. A black window opens and PenPlot Studio appears in your browser at
+<http://127.0.0.1:5180>.
+
+- **Keep the black window open** while you work – it is the local server. Close it to stop PenPlot Studio.
+- To come back later, double-click `start.bat` again. If PenPlot Studio is still running, it just opens in the
+  browser again.
+- Your work stays on your computer: nothing is uploaded, and the last session comes back after a reload.
+
+If Windows shows *“Windows protected your PC”* for `start.bat`, click **More info** → **Run anyway**
+(the file only starts `serve.py` from the same folder).
+
+**Something does not work?**
+
+| What you see | What to do |
+| --- | --- |
+| The black window says *Python was not found* | Install Python as in step 1 (tick “Add python.exe to PATH”), then double-click `start.bat` again. |
+| The window opens and closes at once | Open *Terminal* in the PenPlot Studio folder and run `python serve.py 5180 --open` to read the message. |
+| The browser shows *This site can’t be reached* | The black window was closed – start `start.bat` again. |
+| Default import/export folders are missing | They need Chrome or Edge; in other browsers files go to *Downloads*. |
+
+**macOS / Linux:** in a terminal, in the PenPlot Studio folder, run `python3 serve.py 5180 --open`.
+
+### First steps
 
 The sidebar follows the work order:
 
