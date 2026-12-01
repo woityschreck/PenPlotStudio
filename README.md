@@ -10,14 +10,14 @@ account, no upload, no build step.
 
 <table>
   <tr>
-    <td width="33%"><img src="docs/images/heart.png" alt="A red mesh cloth with a heart pushing up from below"></td>
-    <td width="33%"><img src="docs/images/stippling.png" alt="The built-in sample image drawn as Voronoi stippling"></td>
-    <td width="33%"><img src="docs/images/ridges.png" alt="Generative noise ridges: stacked lines with peaks in the middle"></td>
+    <td width="33%"><img src="docs/images/cat-moonlight.png" alt="A cat seen from behind in front of a full moon, drawn in navy lines"></td>
+    <td width="33%"><img src="docs/images/cat-drawing.png" alt="A cat's face drawn with fur strokes in engraving style"></td>
+    <td width="33%"><img src="docs/images/spirograph.png" alt="A spirograph rosette of overlapping loops"></td>
   </tr>
   <tr>
-    <td>Mesh Surface: a 3D grid lifted by a heart shape</td>
-    <td>Voronoi Stippling of the sample image</td>
-    <td>Noise Ridges, preset “Pulsar” (no image needed)</td>
+    <td>Cat in moonlight: four layers with tone masks and “cut out below”</td>
+    <td>Cat drawing: an SVG illustration converted to plotter paths</td>
+    <td>Spirograph, preset “Guilloche rosette” (no image needed)</td>
   </tr>
 </table>
 
