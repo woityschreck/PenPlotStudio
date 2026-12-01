@@ -44,6 +44,7 @@ Start: `start.bat` (serve.py, no-cache server on http://127.0.0.1:5180).
 - **Text / Dedication** style (lines with "|", size, position, alignment, rotation, spacing, stroke weight; font with Ä Ö Ü ß , ' & ( ) ♥) and **Frame** style (single/double/rounded, corner ornaments hearts/dots/brackets).
 - **Generative styles** (`js/generative.js`, group "Generative", no photo needed): Harmonograph, Spirograph/Guilloche (laps until closed shown/capped at 40), Phyllotaxis (optionally dot size from the image), Truchet Tiles (optionally orientation from the image).
 - 2026-12-01: 9 more generative styles: Rose Curves, Moiré Circles, Noise Flow, Noise Ridges (pulsar/mountains, hidden lines), Maze (+ solution), Subdivision (hatched tiles, optionally from the image), L-System Fractals (Koch, dragon, Sierpinski, Gosper, plant), Polygon Tunnel, Bubbles. **Built-in style presets** (`js/stylePresets.js`, 41 presets for all 13 generative styles) appear in the Style section's preset list under "Built-in" (own presets under "My presets"). Self-test group `?only=presets` checks every preset; visual check page `tests/presetgallery.html` (`?style=<id>&scale=0.4`).
+- 2026-12-02: **Real plot test passed** (user, on the CR-10S via the app). Git history cleaned: plotter head CAD files and old README images removed from all commits (they stay local, in .gitignore / no longer used).
 - 2026-12-02: **Windows start:** README quick start written for Windows users (install Python, Download ZIP, double-click start.bat, troubleshooting table). `start.bat` finds `python` or the `py` launcher, explains how to install Python if neither exists, and opens the browser only after the server is up (`serve.py --open`). `serve.py` no longer reuses a busy port (Windows let a second copy start silently); a second start.bat just opens the running app.
 - 2026-12-01: **README** with 4 images in `docs/images/` (sunflower, bubbles, spirograph, noise flow – four equal 2:3 cards in one row), rendered with headless Edge. New URL parameters: `?project=<path>` opens a project from the server, `?sample` the sample image, `?tab=image|draw|output`. Tab summaries shortened so they fit.
 - 2026-12-01: **On GitHub (public):** https://github.com/woityschreck/PenPlotStudio, branch `main`. Not uploaded on purpose: `designs/04_kater_aus_foto.ppsproj` (contains the cat photo, in .gitignore); default OctoPrint address is `http://octopi.local` (the real one stays in the browser settings). Do not commit home-network addresses, keys or photos.
@@ -67,7 +68,6 @@ Start: `start.bat` (serve.py, no-cache server on http://127.0.0.1:5180).
 
 ## Open / ideas
 - "ECS Drawing" not built (algorithm unclear)
-- Real plotter test via OctoPrint
 - Image processing runs on the main thread (short freeze at > 2 MP)
 - Possible: undo, batch processing, custom letter sets/fonts
 
