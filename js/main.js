@@ -419,9 +419,9 @@ function buildSidebar() {
 function updateTabSummaries() {
   const set = (id, t) => { const e = sidebar.querySelector(`#tab-${id} .tsum`); if (e) e.textContent = t; };
   const a = drawingArea(S.paper), nl = S.layers.filter((l) => l.enabled).length, np = S.pens.filter((q) => q.enabled).length;
-  set('image', S.paper.preset === 'Custom' ? `${Math.round(a.paperW)} × ${Math.round(a.paperH)} mm` : `${S.paper.preset} ${S.paper.orientation}`);
+  set('image', S.paper.preset === 'Custom' ? `${Math.round(a.paperW)}×${Math.round(a.paperH)} mm` : `${S.paper.preset} ${S.paper.orientation}`);
   set('draw', `${nl} layer${nl === 1 ? '' : 's'}, ${np} pen${np === 1 ? '' : 's'}`);
-  set('output', plotTimeText || 'Files, OctoPrint');
+  set('output', plotTimeText || 'Files, plotter');
 }
 
 // ---------------- default folders ----------------
@@ -1035,7 +1035,7 @@ function updateStats() {
     item(`${(draw / 1000).toFixed(1)} m`, 'drawn'), item(`${(travel / 1000).toFixed(1)} m`, 'travel'),
     item(paths.toLocaleString(), 'paths'), item(pts.toLocaleString(), 'points'),
     item(String(nl), nl === 1 ? 'layer' : 'layers'), item(String(drawing.layers.length), drawing.layers.length === 1 ? 'pen' : 'pens'));
-  plotTimeText = `${time} to plot`; updateTabSummaries();
+  plotTimeText = `${time} plot`; updateTabSummaries();
 }
 
 // ---------------- rendering ----------------
@@ -1557,5 +1557,12 @@ async function restoreSession() {
 // Styles that need no image (calibration, SVG import, noise mesh) draw right away on a blank sheet.
 const NO_IMAGE = (L) => ['penCalibration', 'areaCalibration', 'text', 'frame', 'harmonograph', 'spirograph', 'phyllotaxis', 'truchet', 'roseCurves', 'moireCircles', 'noiseFlow', 'noiseRidges', 'maze', 'subdivision', 'lsystem', 'polygonTunnel', 'bubbles'].includes(L.styleId) || (L.styleId === 'svgImport' && L.svgText)
   || (L.styleId === 'meshSurface' && (L.styleParams.meshSurface || {}).source === 'noise');
-restoreSession().then((restored) => { if (!restored && S.auto && S.layers.some((L) => L.enabled && NO_IMAGE(L))) generate(); });
+// Links like index.html?project=designs/02_sonnenblume.ppsproj or ?sample open that instead of the last session.
+const urlArgs = new URLSearchParams(location.search);
+if (urlArgs.get('tab')) showTab(urlArgs.get('tab'));
+if (urlArgs.get('project')) {
+  fetch(urlArgs.get('project')).then((r) => { if (!r.ok) throw new Error(`${r.status} ${r.statusText}`); return r.blob(); })
+    .then(loadProject).catch((e) => setMsg(`Could not open ${urlArgs.get('project')}: ${e.message}`, true));
+} else if (urlArgs.has('sample')) loadSample();
+else restoreSession().then((restored) => { if (!restored && S.auto && S.layers.some((L) => L.enabled && NO_IMAGE(L))) generate(); });
 requestAnimationFrame(fitView);
