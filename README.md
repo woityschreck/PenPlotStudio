@@ -2,24 +2,24 @@
 
 Turn photos, SVGs and generative patterns into drawings for a pen plotter – in the browser, on your own computer.
 
-![PenPlot Studio with a three-layer sunflower: wave lines in the background, contour lines for the petals, stippling for the centre](docs/images/app.png)
+<table>
+  <tr>
+    <td width="25%"><img src="docs/images/sunflower.png" alt="Half a sunflower: petals as contour lines, a stippled centre, horizontal lines behind"></td>
+    <td width="25%"><img src="docs/images/bubbles.png" alt="Packed circles of many sizes, the larger ones with inner rings"></td>
+    <td width="25%"><img src="docs/images/spirograph.png" alt="A spirograph rosette of overlapping loops"></td>
+    <td width="25%"><img src="docs/images/noise-flow.png" alt="Long flowing lines that follow a smooth noise field, like hair"></td>
+  </tr>
+  <tr>
+    <td>Sunflower: three layers (waves, contours, stippling) with masks</td>
+    <td>Bubbles, preset “Big bubbles”</td>
+    <td>Spirograph, preset “Guilloche rosette”</td>
+    <td>Noise Flow, preset “Hair”</td>
+  </tr>
+</table>
 
 PenPlot Studio converts an image into plotter paths (lines, hatching, stippling, contours …), lets you stack several
 styles as layers with masks and different pens, and writes G-code, SVG, PDF or HPGL. Everything runs locally: no
-account, no upload, no build step.
-
-<table>
-  <tr>
-    <td width="33%"><img src="docs/images/cat-moonlight.png" alt="A cat seen from behind in front of a full moon, drawn in navy lines"></td>
-    <td width="33%"><img src="docs/images/cat-drawing.png" alt="A cat's face drawn with fur strokes in engraving style"></td>
-    <td width="33%"><img src="docs/images/spirograph.png" alt="A spirograph rosette of overlapping loops"></td>
-  </tr>
-  <tr>
-    <td>Cat in moonlight: four layers with tone masks and “cut out below”</td>
-    <td>Cat drawing: an SVG illustration converted to plotter paths</td>
-    <td>Spirograph, preset “Guilloche rosette” (no image needed)</td>
-  </tr>
-</table>
+account, no upload, no build step. Bubbles, spirograph and noise flow are generative styles – they need no image.
 
 ## Features
 
