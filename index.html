@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PenPlot Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo" aria-hidden="true">✎</span> PenPlot Studio</div>
+    <div class="group" role="group" aria-label="Project">
+      <button id="btnNew" title="Start a new, empty project (machine settings are kept)">New</button>
+      <button id="btnOpen" title="Open image (Ctrl+O)">Open image</button>
+      <button id="btnOpenProject" title="Open a saved project (.ppsproj)">Open project</button>
+      <button id="btnSaveProject" title="Save everything as a project file (.ppsproj)">Save project</button>
+    </div>
+    <div class="group" role="group" aria-label="History">
+      <button id="btnUndo" class="icon" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>↶</button>
+      <button id="btnRedo" class="icon" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>↷</button>
+    </div>
+    <div class="group run" role="group" aria-label="Generate">
+      <button id="btnGenerate" class="primary" title="Generate (Ctrl+Enter)">Generate</button>
+      <button id="btnCancel" hidden>Cancel</button>
+      <label class="inline" title="Redraw automatically after every change"><input type="checkbox" id="chkAuto"> Auto</label>
+    </div>
+    <div class="group export" role="group" aria-label="Export">
+      <span class="glabel">Export</span>
+      <button id="btnGcode" title="G-code for the plotter">G-code</button>
+      <button id="btnSvg">SVG</button>
+      <button id="btnPdf">PDF</button>
+      <button id="btnPng">PNG</button>
+    </div>
+    <input type="file" id="fileImage" accept="image/*" hidden>
+    <input type="file" id="fileProject" accept=".json,.ppsproj" hidden>
+    <input type="file" id="fileSvg" accept=".svg,image/svg+xml" hidden>
+  </header>
+  <main>
+    <aside id="sidebar"></aside>
+    <section id="stage">
+      <canvas id="view"></canvas>
+      <div id="dropHint" class="drop-hint">Drop an image or SVG here, paste one (Ctrl+V), or click <b>Open image</b>.<br><button id="btnSample" class="linkish">Use the sample image</button></div>
+      <div id="progress" class="progress" hidden><div class="bar"><span></span></div><div class="label"></div></div>
+      <div class="viewbar">
+        <select id="viewMode" title="What to show">
+          <option value="drawing">Drawing</option>
+          <option value="processed">Processed image</option>
+          <option value="source">Source image</option>
+        </select>
+        <label class="inline" title="Show the source image under the drawing">Underlay <input type="range" id="underlay" min="0" max="1" step="0.05"></label>
+        <label class="inline"><input type="checkbox" id="chkTravel"> Travel moves</label>
+        <label class="inline" title="Overlapping inks mix like real ink"><input type="checkbox" id="chkBlend"> Ink blend</label>
+        <label class="inline grow" title="Simulate plot progress">Plot progress <input type="range" id="simulate" min="0" max="1000" value="1000"></label>
+        <button id="btnFit" title="Fit to view (F)">Fit</button>
+      </div>
+    </section>
+  </main>
+  <footer id="status"><span id="stats">No drawing yet</span><span id="msg" role="status"></span></footer>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

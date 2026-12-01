@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Preset-Galerie</title>
+<style>body{font:13px system-ui;margin:12px;background:#eee}.g{display:flex;flex-wrap:wrap;gap:10px}figure{margin:0;background:#fff;padding:6px}figcaption{font-size:10px;max-width:150px}canvas{display:block}</style></head>
+<body><h3>Built-in style presets (A5 landscape, 0.3 mm pen)</h3><div class="g" id="g"></div>
+<script type="module">
+import { run } from '../js/pfm.js';
+import { STYLES, defaultParams } from '../js/styleDefs.js';
+import { STYLE_PRESETS } from '../js/stylePresets.js';
+import { Field, rng } from '../js/util.js';
+const RES = 2, W = 190 * RES, H = 128 * RES;          // processing px (2 px/mm)
+const d = new Float32Array(W * H);                     // radial gradient so "from image" presets show something
+for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) d[y * W + x] = Math.max(0, 1 - Math.hypot(x - W / 2, y - H / 2) / (H * 0.7));
+const field = new Field(d, W, H);
+const Q = new URLSearchParams(location.search), only = Q.get('style'), SC = +(Q.get('scale') || 0.8);
+const t0 = performance.now(); let n = 0;
+for (const [sid, set] of Object.entries(STYLE_PRESETS)) {
+  if (only && only !== sid) continue;
+  const st = STYLES.find((s) => s.id === sid);
+  for (const [name, vals] of Object.entries({ Default: {}, ...set })) {
+    const u = { ...defaultParams(sid), ...vals }, p = { ...(st.fixed || {}) };
+    for (const q of st.params) p[q.key] = q.mm ? u[q.key] * RES : u[q.key];
+    Object.assign(p, { penPx: 0.3 * RES, penIndex: 0, seed: 1, pxPerMm: RES });
+    const t = performance.now(), paths = run(st.gen || sid, field, p, rng(1014), () => {});
+    const ms = performance.now() - t;
+    const c = document.createElement('canvas'); c.width = W * SC; c.height = H * SC;
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.scale(SC, SC); x.lineWidth = 0.5; x.strokeStyle = '#123';
+    let pts = 0;
+    for (const q of paths) { x.beginPath(); x.moveTo(q[0], q[1]); for (let k = 2; k < q.length; k += 2) x.lineTo(q[k], q[k + 1]); if (q.length === 2) x.lineTo(q[0] + 0.5, q[1]); x.stroke(); pts += q.length / 2; }
+    const f = document.createElement('figure'); f.append(c);
+    const cap = document.createElement('figcaption'); cap.textContent = `${st.name} – ${name}: ${paths.length} Pfade, ${pts} Pkt, ${ms.toFixed(0)} ms`;
+    f.append(cap); document.getElementById('g').append(f); n++;
+  }
+}
+window.__gallery = { n, s: (performance.now() - t0) / 1000 };
+</script></body></html>

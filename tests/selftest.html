@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PenPlot Selbsttest</title>
+  <style>
+    :root { --bg: #16181c; --panel: #1f2228; --line: #333842; --text: #e4e6ea; --muted: #9198a4; --ok: #5cc57a; --bad: #e2584f; --warn: #e8a33d; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 13px "Segoe UI", system-ui, sans-serif; }
+    header { padding: 14px 18px; background: var(--panel); border-bottom: 1px solid var(--line); display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    h1 { font-size: 16px; margin: 0; }
+    #summary { font-weight: 600; }
+    button { background: #262a31; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px 11px; cursor: pointer; }
+    label { color: var(--muted); }
+    main { padding: 8px 18px 40px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; position: sticky; top: 0; background: var(--bg); }
+    td.r { text-align: right; font-variant-numeric: tabular-nums; }
+    .PASS { color: var(--ok); } .FAIL { color: var(--bad); font-weight: 600; } .WARN { color: var(--warn); }
+    tr.group td { color: var(--muted); font-weight: 600; padding-top: 14px; text-transform: uppercase; font-size: 11px; letter-spacing: .5px; }
+    .detail { color: var(--muted); font-family: Consolas, monospace; font-size: 11px; white-space: pre-wrap; word-break: break-word; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>PenPlot Studio – Selbsttest</h1>
+    <span id="summary">Läuft…</span>
+    <label><input type="checkbox" id="quick"> Schnell (ohne Extremwerte)</label>
+    <button id="rerun">Neu starten</button>
+  </header>
+  <main><table><thead><tr><th>Test</th><th>Ergebnis</th><th class="r">ms</th><th>Details</th></tr></thead><tbody id="rows"></tbody></table></main>
+  <script type="module" src="selftest.js"></script>
+</body>
+</html>
